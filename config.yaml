@@ -199,13 +199,15 @@ browser:
         verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/verticalright.png
     window_bar_charset:
       graphics:
-        outset: {top: 0, bottom: 0, sides: 0, inward: 1, horizontal_top: 0}
+        corner_width: 2  # Match the floating frame's two-cell corners.
+        outset: {top: 0, bottom: 0, sides: 0, inward: 0, horizontal_top: 0}
         left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/normal/left.png
         horizontal: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/normal/horizontal.png
         right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/normal/right.png
     focus_window_bar_charset:
       graphics:
-        outset: {top: 0, bottom: 0, sides: 0, inward: 1, horizontal_top: 0}
+        corner_width: 2
+        outset: {top: 0, bottom: 0, sides: 0, inward: 0, horizontal_top: 0}
         left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/focused/left.png
         horizontal: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/focused/horizontal.png
         right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/focused/right.png
