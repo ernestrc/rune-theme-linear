@@ -1,0 +1,483 @@
+# Linear / graphite. Chrome uses the neutral scale; indigo marks interaction.
+# Keep errors, warnings and diff colours distinct from selection.
+gui:
+  quick_menu:
+    - symbol: "command"
+      title: "Command Prompt"
+      command: "echo {prompt}"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/command-prompt.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/command-prompt.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/command-prompt.png
+    - symbol: "plus"
+      title: "Open Project"
+      command: "workspaceopen"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/open-project.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/open-project.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/open-project.png
+    - symbol: "sidebar.left"
+      title: "File Explorer"
+      command: "fexplorer"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/file-explorer.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/file-explorer.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/file-explorer.png
+    - symbol: "apple.terminal"
+      title: "New Terminal"
+      command: "terminalnewtab"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/new-terminal.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/new-terminal.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/new-terminal.png
+    - symbol: "rectangle.lefthalf.filled"
+      title: "Split Left"
+      command: "windownew left"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/split-left.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/split-left.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/split-left.png
+    - symbol: "rectangle.righthalf.filled"
+      title: "Split Right"
+      command: "windownew right"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/split-right.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/split-right.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/split-right.png
+    - symbol: "rectangle.tophalf.filled"
+      title: "Split Up"
+      command: "windownew up"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/split-up.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/split-up.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/split-up.png
+    - symbol: "rectangle.bottomhalf.filled"
+      title: "Split Down"
+      command: "windownew down"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/split-down.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/split-down.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/split-down.png
+    - symbol: "arrow.up.left.and.arrow.down.right"
+      title: "Toggle Maximize"
+      command: "windowtogglemaximize"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/toggle-maximize.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/toggle-maximize.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/toggle-maximize.png
+    - symbol: "arrow.triangle.branch"
+      title: "New Worktree"
+      command: "echo {prompt}worktreenew<space>"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/new-worktree.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/new-worktree.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/new-worktree.png
+    - symbol: "sparkles"
+      title: "Agent"
+      command: "agent"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/agent.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/agent.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/agent.png
+    - symbol: "document.viewfinder"
+      title: "Find File"
+      command: "searchfile"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/find-file.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/find-file.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/find-file.png
+    - symbol: "text.viewfinder"
+      title: "Find in Files"
+      command: "searchtext"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/find-in-files.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/find-in-files.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/find-in-files.png
+    - symbol: "ellipsis.curlybraces"
+      title: "Find Definition"
+      command: "echo {prompt}lsp<space>definition<space>"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/find-definition.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/find-definition.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/find-definition.png
+    - symbol: "bolt"
+      title: "Console"
+      command: "console help"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/console.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/console.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/console.png
+    - symbol: "gearshape"
+      title: "Settings"
+      command: "config"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/settings.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/settings.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/settings.png
+    - symbol: "questionmark.circle"
+      title: "Rune Help"
+      command: "help"
+      sprite:
+        idle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/idle/rune-help.png
+        hover: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/hover/rune-help.png
+        pressed: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/quickmenu/pressed/rune-help.png
+  themes:
+    linear:
+      background: '#09090a'
+      foreground: '#e5e8ef'
+      cursor: '#929bef'
+      black: '#0f1011'
+      # Markdown code uses gray behind text; agent details use it as text.
+      gray: '#303136'
+      silver: '#a0a4ae'
+      white: '#f7f8f8'
+      navy: '#363a60'
+      blue: '#929bef'
+      purple: '#655f89'
+      fuchsia: '#eadff8'
+      teal: '#598486'
+      aqua: '#99c1c0'
+      green: '#6c9e82'
+      lime: '#99c7a9'
+      olive: '#a08759'
+      yellow: '#d7b981'
+      maroon: '#975c63'
+      red: '#dc969d'
+
+browser:
+  window_manager:
+    background_attr: {bg: '#0d0d0e'}
+    focus_background_attr: {bg: '#121213'}
+    frame_charset: &pane
+      graphics:
+        corner_width: 3
+        corner_height: 1
+        topleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/topleft.png
+        topright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/topright.png
+        bottomleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/bottomleft.png
+        bottomright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/bottomright.png
+        horizontaltop: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/horizontaltop.png
+        horizontalbottom: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/horizontalbottom.png
+        verticalleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/verticalleft.png
+        verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/normal/verticalright.png
+    focus_frame_charset: &raised
+      graphics:
+        corner_width: 3
+        corner_height: 1
+        topleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/topleft.png
+        topright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/topright.png
+        bottomleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/bottomleft.png
+        bottomright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/bottomright.png
+        horizontaltop: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/horizontaltop.png
+        horizontalbottom: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/horizontalbottom.png
+        verticalleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/verticalleft.png
+        verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/focused/verticalright.png
+    # Same 23px circle as a tile; the smaller overlay inset needs two columns, not three.
+    floating_frame_charset:
+      graphics:
+        corner_width: 2
+        corner_height: 1
+        topleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/topleft.png
+        topright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/topright.png
+        bottomleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/bottomleft.png
+        bottomright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/bottomright.png
+        horizontaltop: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/horizontaltop.png
+        horizontalbottom: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/horizontalbottom.png
+        verticalleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/verticalleft.png
+        verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/normal/verticalright.png
+    focus_floating_frame_charset:
+      graphics:
+        corner_width: 2
+        corner_height: 1
+        topleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/topleft.png
+        topright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/topright.png
+        bottomleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/bottomleft.png
+        bottomright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/bottomright.png
+        horizontaltop: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/horizontaltop.png
+        horizontalbottom: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/horizontalbottom.png
+        verticalleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/verticalleft.png
+        verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float-rounded/focused/verticalright.png
+    window_bar_charset:
+      graphics:
+        outset: {top: 0, bottom: 0, sides: 0, inward: 1, horizontal_top: 0}
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/normal/left.png
+        horizontal: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/normal/horizontal.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/normal/right.png
+    focus_window_bar_charset:
+      graphics:
+        outset: {top: 0, bottom: 0, sides: 0, inward: 1, horizontal_top: 0}
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/focused/left.png
+        horizontal: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/focused/horizontal.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/header-rounded/focused/right.png
+    frame_attr: {fg: '#23252a', bg: default}
+    focus_frame_attr: {fg: '#34343a', bg: default}
+    scroll_bar_charset:
+      graphics:
+        mode: replace
+        outset: {left: 1}
+        top_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-normal/top.png
+        middle_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-normal/middle.png
+        bottom_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-normal/bottom.png
+        hover_top_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-normal/hover-top.png
+        hover_middle_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-normal/hover-middle.png
+        hover_bottom_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-normal/hover-bottom.png
+    focus_scroll_bar_charset:
+      graphics:
+        mode: replace
+        outset: {left: 1}
+        top_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-focused/top.png
+        middle_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-focused/middle.png
+        bottom_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-focused/bottom.png
+        hover_top_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-focused/hover-top.png
+        hover_middle_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-focused/hover-middle.png
+        hover_bottom_char: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/scroll/rail-focused/hover-bottom.png
+    scroll_bar_attr: {fg: '#484b54', bg: '#09090a'}
+    close_icon_attr: {fg: '#a1a5af', bg: default}
+  # The plate spans two rows. The text and icon cells must not paint a second rectangle.
+  focus_tab_attr: {fg: '#f1f2f4', bg: default}
+  non_focus_tab_attr: {fg: '#a0a4ae', bg: default}
+  focus_tab_icon_attr: {fg: '#9ba3f3', bg: default}
+  non_focus_tab_icon_attr: {fg: '#8a8f98', bg: default}
+  hover_tab_attr: {fg: '#e1e3e8', bg: default}
+  tab_images:
+    outset: {sides: 2}
+    focus_window:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/focus-window/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/focus-window/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/focus-window/right.png
+    focus:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/focus/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/focus/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/focus/right.png
+    non_focus:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/idle/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/idle/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/idle/right.png
+    hover:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/hover/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/hover/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/hover/right.png
+    pressed:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/pressed/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/pressed/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/file-tab/pressed/right.png
+  focus_tab_highlight_char: ''
+  prompt:
+    # The prompt interior and message inherit the same surface as the inner rail.
+    background_attr: {bg: default}
+    text_attr: {fg: '#d0d6e0', bg: default}
+    highlight_attr: {fg: '#ffffff', bg: '#505bb6'}
+    hover_attr: {fg: '#ffffff', bg: '#5661bc'}
+    clicked_attr: {fg: '#f7f8f8', bg: '#3f498e'}
+    images:
+      outset: {top: 1, bottom: 1, sides: 1}
+      idle:
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/idle/left.png
+        middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/idle/middle.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/idle/right.png
+      selected:
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/selected/left.png
+        middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/selected/middle.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/selected/right.png
+      hover:
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/hover/left.png
+        middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/hover/middle.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/hover/right.png
+      pressed:
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/pressed/left.png
+        middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/pressed/middle.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/button/pressed/right.png
+
+workspace:
+  tab_images:
+    outset: {sides: 2}
+    focus_window:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/focus-window/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/focus-window/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/focus-window/right.png
+    focus:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/focus/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/focus/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/focus/right.png
+    non_focus:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/idle/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/idle/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/idle/right.png
+    hover:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/hover/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/hover/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/hover/right.png
+    pressed:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/pressed/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/pressed/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/tab/pressed/right.png
+  focus_tab_highlight_char: ''
+  wallpaper_background_attr: {bg: '#000000'}
+  focus_wallpaper_background_attr: {bg: '#0f1011'}
+  wallpaper_image: ''
+  focus_wallpaper_image: ''
+  wallpaper_shader:
+    shader: $RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/wallpaper.kage
+    under_frame: true
+    uniforms: {LightLift: [-2, -2]}
+  focus_wallpaper_shader:
+    shader: $RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/wallpaper.kage
+    under_frame: true
+    uniforms: {LightLift: [0, 0]}
+
+# One navigation surface; rows stay unboxed until hovered or selected.
+# The live preview keeps the real program's colors and contents.
+program_status:
+  marker: ' '
+  sidebar_attr: {fg: '#c3c7ce', bg: '#08090a'}
+  focus:
+    sidebar_attr: {fg: '#c3c7ce', bg: '#111214'}
+    selected_attr: {fg: '#e0e2e7', bg: '#202123'}
+    hover_attr: {fg: '#d0d4db', bg: '#191a1c'}
+    images:
+      outset: {top: 1, bottom: 1, sides: 2}
+      hover:
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/focused/hover/left.png
+        middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/focused/hover/middle.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/focused/hover/right.png
+      selected:
+        left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/focused/selected/left.png
+        middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/focused/selected/middle.png
+        right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/focused/selected/right.png
+  sidebar_margin: {top: 0, left: 0, right: 3, bottom: 0}
+  workspace_attr: {fg: '#898e98', bg: default}
+  workspace_highlight_attr: {fg: '#9da2ac', bg: default}
+  selected_attr: {fg: '#e0e2e7', bg: '#1b1c1e'}
+  hover_attr: {fg: '#d0d4db', bg: '#131416'}
+  placeholder_attr: {fg: '#9498a1', bg: default}
+  more_below_attr: {fg: '#a7abb5', bg: default}
+  images:
+    outset: {top: 1, bottom: 1, sides: 2}
+    hover:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/normal/hover/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/normal/hover/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/normal/hover/right.png
+    selected:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/normal/selected/left.png
+      middle: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/normal/selected/middle.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/normal/selected/right.png
+  divider_charset:
+    graphics:
+      vertical: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/divider.png
+  progress_label_attr: {fg: '#abaeba', bg: default}
+  progress_done_attr: {fg: '#929bef'}
+  progress_remaining_attr: {fg: '#41434b'}
+  progress_remaining_selected_attr: {fg: '#52545e'}
+  progress_bar_graphics:
+    left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/progress/left.png
+    filled: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/progress/filled.png
+    empty: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/progress/empty.png
+    right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/progress/right.png
+
+command:
+  frame_charset:
+    graphics:
+      corner_width: 2
+      corner_height: 1
+      topleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/topleft.png
+      topright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/topright.png
+      bottomleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/bottomleft.png
+      bottomright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/bottomright.png
+      horizontaltop: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/horizontaltop.png
+      horizontalbottom: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/horizontalbottom.png
+      verticalleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/verticalleft.png
+      verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/prompt/verticalright.png
+  separator_charset:
+    graphics:
+      left: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/separator/left.png
+      horizontal: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/separator/horizontal.png
+      right: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/separator/right.png
+  frame_attr: {fg: '#45474e', bg: default}
+  element_attr: {fg: '#a0a4ae', bg: '#1c1c1f'}
+  focus_element_attr: {fg: '#f7f8f8', bg: '#323443'}
+  matched_text_attr: {fg: '#aab0f5', flags: bold}
+
+editor:
+  status_bar:
+    background_attr: {fg: '#a0a4ae', bg: '#212226'}
+    foreground_error_attr: {fg: '#dc969d'}
+    layout: '{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/lines.png" | width "100%" | height 1 | reserve 0 | x_offset "50%" | fit "fill" | z_index 0 | alt "" }}{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/normal/left.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}  {{ .Status | fg "#212226" | bg "#d0d6e0" | reverse | bold }}    {{ .Filepath | fg "#d0d6e0" }}    {{ .GitShortRef | fg "#a0a4ae" }}    +{{ .GitDiffAdd | fg "#99c7a9" }}  −{{ .GitDiffDel | fg "#dc969d" }}{{ .ShiftRight }}{{ .Language | fg "#a0a4ae" }}   {{ .CursorLine }}:{{ .CursorColumn }} {{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/normal/right.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}'
+    focus:
+      layout: '{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/lines.png" | width "100%" | height 1 | reserve 0 | x_offset "50%" | fit "fill" | z_index 0 | alt "" }}{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/focused/left.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}  {{ .Status | fg "#212226" | bg "#d0d6e0" | reverse | bold }}    {{ .Filepath | fg "#d0d6e0" }}    {{ .GitShortRef | fg "#a0a4ae" }}    +{{ .GitDiffAdd | fg "#99c7a9" }}  −{{ .GitDiffDel | fg "#dc969d" }}{{ .ShiftRight }}{{ .Language | fg "#a0a4ae" }}   {{ .CursorLine }}:{{ .CursorColumn }} {{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/focused/right.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}'
+
+notifications:
+  frame_charset:
+    graphics:
+      corner_width: 1
+      corner_height: 1
+      topleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/topleft.png
+      topright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/topright.png
+      bottomleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/bottomleft.png
+      bottomright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/bottomright.png
+      verticalleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/verticalleft.png
+      verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/verticalright.png
+      horizontaltop: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/horizontaltop.png
+      horizontalbottom: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/float/focused/horizontalbottom.png
+  progress_format:
+    graphics:
+      start: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/toast/start.png
+      current: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/toast/current.png
+      current_tip: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/toast/current-tip.png
+      remain: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/toast/remain.png
+      end: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/toast/end.png
+  attr: {fg: '#d0d6e0', bg: '#232326'}
+  background_attr: {bg: '#232326'}
+
+animations:
+  active_content_tab: {enabled: false}
+  active_workspace_tab: {enabled: false}
+
+extensions:
+  rune-agent:
+    config:
+      background_attr: {bg: default}
+      user_msg_attr: {fg: '#e4e6eb', bg: '#28282c'}
+      user_msg_background_attr: {bg: '#28282c'}
+      assistant_msg_attr: {fg: '#d0d6e0', bg: default}
+      input_box_attr: {fg: '#d0d6e0', bg: '#161617'}
+      input_box_placeholder_attr: {fg: '#5c5d5f', bg: '#161617'}
+      input_box_frame_attr: {fg: '#313234', bg: default}
+      input_background_color: '#161617'
+      input_box_frame_charset:
+        graphics:
+          corner_width: 1
+          corner_height: 1
+          topleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/topleft.png
+          topright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/topright.png
+          bottomleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/bottomleft.png
+          bottomright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/bottomright.png
+          horizontaltop: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/horizontaltop.png
+          horizontalbottom: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/horizontalbottom.png
+          verticalleft: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/verticalleft.png
+          verticalright: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle/verticalright.png
+      completion_matched_text_attr: {fg: '#aab0f5', flags: bold}
+      completion_focus_element_attr: {fg: '#f7f8f8', bg: '#323443'}
+      completion_element_attr: {fg: '#a0a4ae', bg: '#1c1c1f'}
+      status_bar:
+        background_attr: {fg: '#a0a4ae', bg: '#212226'}
+        layout: '{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/lines.png" | width "100%" | height 1 | reserve 0 | x_offset "50%" | fit "fill" | z_index 0 | alt "" }}{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/normal/left.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}  {{ .Spinner }} {{ .Status | bold }}   {{ .Model | fg "#d0d6e0" }}  {{ .Effort }}  ⚡️ {{ .Speed }}{{ .ShiftRight }}{{ .Conversation }}   {{ .Elapsed }}   󰳿 {{ .Cache }}   ctx {{ .ContextPct }} {{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/normal/right.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}'
+        status:
+          IDLE:
+            attr: {fg: '#b9bcc4', bg: '#212226'}
+            animation: {ch: '○', attr: {fg: '#8a8f98'}}
+          SENDING: &working
+            attr: {fg: '#dae0ff', bg: '#212226'}
+            animation: {ch: '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏', attr: {fg: '#aab0f5'}}
+          REASONING: *working
+          RECEIVING: *working
+          EXECUTING: *working
+          COMPACTING: *working
+          ASKING:
+            attr: {fg: '#f7f8f8', bg: '#212226'}
+            animation: {ch: '?', attr: {fg: '#dae0ff'}}
+          ERROR:
+            attr: {fg: '#efb7bc', bg: '#212226'}
+            animation: {ch: '!', attr: {fg: '#efb7bc'}}
+      focus:
+        status_bar:
+          layout: '{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/lines.png" | width "100%" | height 1 | reserve 0 | x_offset "50%" | fit "fill" | z_index 0 | alt "" }}{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/focused/left.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}  {{ .Spinner }} {{ .Status | bold }}   {{ .Model | fg "#d0d6e0" }}  {{ .Effort }}  ⚡️ {{ .Speed }}{{ .ShiftRight }}{{ .Conversation }}   {{ .Elapsed }}   󰳿 {{ .Cache }}   ctx {{ .ContextPct }} {{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/focused/right.png" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}'
