@@ -1,0 +1,73 @@
+//kage:unit pixels
+
+// The quick menu's agent button.
+package main
+
+var Resolution vec2
+var Hovered float
+var Pressed float
+
+// The icon is laid out in a 256-pixel square, with strokes 8 pixels wide,
+// and shrinks by PressedScale and drops by PressedDrop while pressed.
+const Half = 4.0
+const PressedScale = 0.93
+const PressedDrop = 2.9
+
+func seg(p, a, b vec2) float {
+	pa, ba := p-a, b-a
+	return length(pa - ba*clamp(dot(pa, ba)/dot(ba, ba), 0, 1))
+}
+
+// quad and cubic follow a Bézier curve through 12 straight steps.
+func quad(p, a, b, c vec2) float {
+	d := 1e6
+	prev := a
+	for i := 0; i < 12; i++ {
+		t := float(i+1) / 12
+		q := mix(mix(a, b, t), mix(b, c, t), t)
+		d = min(d, seg(p, prev, q))
+		prev = q
+	}
+	return d
+}
+
+func cubic(p, a, b, c, e vec2) float {
+	d := 1e6
+	prev := a
+	for i := 0; i < 12; i++ {
+		t := float(i+1) / 12
+		ab, bc, ce := mix(a, b, t), mix(b, c, t), mix(c, e, t)
+		q := mix(mix(ab, bc, t), mix(bc, ce, t), t)
+		d = min(d, seg(p, prev, q))
+		prev = q
+	}
+	return d
+}
+
+// box is the signed distance to a rounded rectangle centred on the origin.
+func box(p, h vec2, r float) float {
+	q := abs(p) - h + r
+	return length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
+}
+
+// icon is the signed distance from p to the edge of the icon's ink.
+func icon(p vec2) float {
+	d := 1e6
+	d = min(d, cubic(p, vec2(128, 79.53), vec2(121.24, 106.59), vec2(105.9, 121.87), vec2(84.37, 128.01))-Half)
+	d = min(d, cubic(p, vec2(128, 79.53), vec2(134.76, 106.59), vec2(150.1, 121.87), vec2(171.63, 128.01))-Half)
+	d = min(d, cubic(p, vec2(128, 176.47), vec2(121.24, 149.41), vec2(105.9, 134.13), vec2(84.37, 127.99))-Half)
+	d = min(d, cubic(p, vec2(128, 176.47), vec2(134.76, 149.41), vec2(150.1, 134.13), vec2(171.63, 127.99))-Half)
+	d = min(d, abs(length(p-vec2(128, 128))-6.75)-4.01)
+	return d
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	s := min(Resolution.x, Resolution.y) / 256
+	p := (dstPos.xy-Resolution/2)/s + 128
+	r := length(p - 128)
+	c := mix(mix(mix(vec4(0.1137, 0.1176, 0.1255, 1.0000), vec4(0.1529, 0.1569, 0.1686, 1.0000), Hovered), vec4(0.0941, 0.0980, 0.1059, 1.0000), Pressed), mix(mix(vec4(0.1804, 0.1882, 0.2000, 1.0000), vec4(0.2588, 0.2667, 0.2863, 1.0000), Hovered), vec4(0.2078, 0.2157, 0.2314, 1.0000), Pressed), clamp((r-116)*s+0.5, 0, 1))
+	scale := mix(1, PressedScale, Pressed)
+	q := (p-vec2(128, 128+PressedDrop*Pressed))/scale + 128
+	c = mix(c, mix(mix(vec4(0.3922, 0.4392, 0.7725, 1.0000), vec4(0.5020, 0.5412, 0.8118, 1.0000), Hovered), vec4(0.3529, 0.3961, 0.6941, 1.0000), Pressed), clamp(0.5-icon(q)*s*scale, 0, 1))
+	return c * clamp((122-r)*s+0.5, 0, 1)
+}

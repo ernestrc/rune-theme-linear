@@ -1,0 +1,46 @@
+//kage:unit pixels
+
+// An entry of the program status inbox.
+package main
+
+var Resolution vec2
+var CellSize vec2
+var Focused float
+var Selected float
+var Hovered float
+
+const Sides = 2
+const Top = 25.5
+const Bottom = 25.5
+const LeftEdge = 13
+const RightEdge = 27
+const Radius = 11
+const LineWidth = 1.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy
+	top, bottom := snap(Top, 0), snap(Bottom, 0)
+	hh := (Resolution.y - top - bottom) / 2
+	r := hh
+	if Radius > 0 {
+		r = min(Radius*pt(), hh)
+	}
+	slice := (Sides + 1) * CellSize.x
+	left := slice - snap(LeftEdge, 0)
+	right := Resolution.x - slice + snap(RightEdge, 0)
+	q := vec2(max(left+r-p.x, p.x-(right-r)), abs(p.y-top-hh)-(hh-r))
+	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
+	shape := clamp(0.5-d, 0, 1)
+	fill := mix(mix(vec4(0.0745, 0.0784, 0.0863, 1.0000), vec4(0.0980, 0.1020, 0.1098, 1.0000), Focused), mix(vec4(0.1059, 0.1098, 0.1176, 1.0000), vec4(0.1255, 0.1294, 0.1373, 1.0000), Focused), Selected)
+	return fill * shape * max(Selected, Hovered)
+}

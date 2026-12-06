@@ -1,0 +1,39 @@
+//kage:unit pixels
+
+// The progress bar of an inbox entry, its rounded start.
+package main
+
+var Resolution vec2
+var CellSize vec2
+
+const Top = 14.5
+const Bottom = 14.5
+const Edge = 12
+const Radius = 0.0
+const LineWidth = 1.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy
+	top, bottom := snap(Top, 0), snap(Bottom, 0)
+	hh := (Resolution.y - top - bottom) / 2
+	r := hh
+	if Radius > 0 {
+		r = min(Radius*pt(), hh)
+	}
+	edge := snap(Edge, 0)
+	qx := Resolution.x - edge + r - p.x
+	q := vec2(qx, abs(p.y-top-hh)-(hh-r))
+	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
+	shape := clamp(0.5-d, 0, 1)
+	return vec4(0.4667, 0.4980, 0.7725, 1.0000) * shape
+}

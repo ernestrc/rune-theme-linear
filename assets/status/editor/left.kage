@@ -1,0 +1,41 @@
+//kage:unit pixels
+
+// The left end of the editor's status bar, over the window's colour.
+package main
+
+var Resolution vec2
+var CellSize vec2
+var Focused float
+
+const Top = 0
+const Bottom = 0
+const Edge = 20
+const Radius = 0.0
+const LineWidth = 1.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy
+	top, bottom := snap(Top, 0), snap(Bottom, 0)
+	hh := (Resolution.y - top - bottom) / 2
+	r := hh
+	if Radius > 0 {
+		r = min(Radius*pt(), hh)
+	}
+	edge := snap(Edge, 0)
+	qx := Resolution.x - edge + r - p.x
+	q := vec2(qx, abs(p.y-top-hh)-(hh-r))
+	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
+	shape := clamp(0.5-d, 0, 1)
+	inner := clamp(0.5-d-snap(LineWidth, 1), 0, 1)
+	return mix(vec4(0.0510, 0.0510, 0.0549, 1.0000), vec4(0.0706, 0.0706, 0.0745, 1.0000), Focused)*(1-shape) + vec4(0.1882, 0.1922, 0.2118, 1.0000)*(shape-inner) + vec4(0.1294, 0.1333, 0.1490, 1.0000)*inner
+}

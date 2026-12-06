@@ -1,0 +1,23 @@
+//kage:unit pixels
+
+// The line between the program status inbox and its preview.
+package main
+
+var CellSize vec2
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	x := dstPos.x
+	left := snap(1, 0)
+	on := clamp(x-left+0.5, 0, 1) - clamp(x-left-snap(1, 1)+0.5, 0, 1)
+	return vec4(0.1882, 0.1922, 0.2118, 1.0000) * on
+}

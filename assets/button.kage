@@ -1,0 +1,48 @@
+//kage:unit pixels
+
+// A dialog button.
+package main
+
+var Resolution vec2
+var CellSize vec2
+var Selected float
+var Hovered float
+var Pressed float
+
+const Sides = 1
+const Top = 28
+const Bottom = 28
+const LeftEdge = 23.5
+const RightEdge = 23.5
+const Radius = 0.0
+const LineWidth = 1.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy
+	top, bottom := snap(Top, 0), snap(Bottom, 0)
+	hh := (Resolution.y - top - bottom) / 2
+	r := hh
+	if Radius > 0 {
+		r = min(Radius*pt(), hh)
+	}
+	slice := (Sides + 1) * CellSize.x
+	left := slice - snap(LeftEdge, 0)
+	right := Resolution.x - slice + snap(RightEdge, 0)
+	q := vec2(max(left+r-p.x, p.x-(right-r)), abs(p.y-top-hh)-(hh-r))
+	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
+	shape := clamp(0.5-d, 0, 1)
+	fill := mix(mix(mix(vec4(0.1608, 0.1647, 0.1804, 1.0000), vec4(0.3255, 0.3686, 0.7373, 1.0000), Selected), vec4(0.3490, 0.3922, 0.7608, 1.0000), Hovered), vec4(0.2510, 0.2863, 0.5686, 1.0000), Pressed)
+	outline := mix(mix(mix(vec4(0.2627, 0.2667, 0.2863, 1.0000), vec4(0.4667, 0.5137, 0.8627, 1.0000), Selected), vec4(0.4902, 0.5373, 0.8863, 1.0000), Hovered), vec4(0.3647, 0.4078, 0.7176, 1.0000), Pressed)
+	inner := clamp(0.5-d-snap(LineWidth, 1), 0, 1)
+	return (fill*inner + outline*(shape-inner)) * 1
+}

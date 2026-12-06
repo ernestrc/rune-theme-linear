@@ -1,0 +1,76 @@
+//kage:unit pixels
+
+// The progress row of a notification, its bottom right corner.
+package main
+
+var Resolution vec2
+var CellSize vec2
+
+// The sides of the window the slice faces: 1 top, 2 right, 4 bottom, 8 left.
+const Sides = 6
+
+// In points, from the window's edges to the outer edge of the line.
+const InsetX = 0.75
+const InsetY = 1.1
+
+// The outer radii of the corners, in points, and the power of their arcs.
+const RadiusX = 12.83
+const RadiusY = 18.5
+const Power = 1.72
+
+const LineWidth = 1.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+// arc returns how far a point is inside the outer edge of a corner with
+// radii r, where away is how far it is in from each side the corner
+// joins. The edge is a superellipse of power Power: 2 is an ellipse, and
+// less pulls the middle of the arc in toward the corner's centre.
+func arc(away, r vec2) float {
+	q := max((r-away)/r, vec2(1e-6))
+	k := pow(pow(q.x, Power)+pow(q.y, Power), 1/Power)
+	g := vec2(pow(q.x, Power-1)/r.x, pow(q.y, Power-1)/r.y) * pow(k, 1-Power)
+	return (1 - k) / max(length(g), 1e-9)
+}
+
+// band returns how much of the pixel at y the rows from top to bottom
+// cover.
+func band(y, top, bottom float) float {
+	return clamp(y-top+0.5, 0, 1) - clamp(y-bottom+0.5, 0, 1)
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy
+	ix, iy := snap(InsetX, 0), snap(InsetY, 0)
+	lw := snap(LineWidth, 1)
+	away := vec2(1e6)
+	if Sides%2 == 1 {
+		away.y = p.y - iy
+	}
+	if Sides/2%2 == 1 {
+		away.x = Resolution.x - ix - p.x
+	}
+	if Sides/4%2 == 1 {
+		away.y = Resolution.y - iy - p.y
+	}
+	if Sides/8%2 == 1 {
+		away.x = p.x - ix
+	}
+	r := vec2(RadiusX, RadiusY) * pt()
+	d := min(away.x, away.y)
+	if away.x < r.x && away.y < r.y {
+		d = arc(away, r)
+	}
+	shape := clamp(d+0.5, 0, 1)
+	inside := clamp(d-lw+0.5, 0, 1)
+	fill := vec4(0.1373, 0.1373, 0.1490, 1.0000)
+	return fill*inside + vec4(0.2549, 0.2588, 0.2784, 1.0000)*(shape-inside)
+}

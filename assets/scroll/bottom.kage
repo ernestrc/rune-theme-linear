@@ -1,0 +1,48 @@
+//kage:unit pixels
+
+// The scroll bar, the bottom of its thumb.
+package main
+
+var Resolution vec2
+var CellSize vec2
+var Focused float
+var Hovered float
+
+// The thumb's left and right edges, in points from the window's right
+// edge; it widens to the left under the pointer.
+const ThumbLeft = 16.0
+const HoverThumbLeft = 17.0
+const ThumbRight = 12.0
+// How far the thumb's ends are from the ends of the bar, in points.
+const ThumbEnd = 4.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy
+	w := Resolution.x
+	line := w - snap(8.5, 0)
+	lw := snap(1, 1)
+	c := vec4(0)
+	// The rail, from the frame's cell to its line.
+	c = mix(c, mix(vec4(0.0510, 0.0510, 0.0549, 1.0000), vec4(0.0706, 0.0706, 0.0745, 1.0000), Focused), clamp(p.x-(w-CellSize.x)+0.5, 0, 1)*clamp(line-lw-p.x+0.5, 0, 1))
+	c = mix(c, mix(vec4(0.2078, 0.2118, 0.2353, 1.0000), vec4(0.2549, 0.2588, 0.2784, 1.0000), Focused), clamp(p.x-(line-lw)+0.5, 0, 1)*clamp(line-p.x+0.5, 0, 1))
+	left, right := w-snap(mix(ThumbLeft, HoverThumbLeft, Hovered), 0), w-snap(ThumbRight, 0)
+	r := (right - left) / 2
+	cx := left + r
+	top, bottom := -1e6, Resolution.y-snap(ThumbEnd, 0)
+	q := vec2(abs(p.x-cx), max(top+r-p.y, p.y-(bottom-r)))
+	d := length(max(q, vec2(0, 0))) + min(max(q.x-r, q.y), 0) - r
+	if q.y <= 0 {
+		d = q.x - r
+	}
+	return mix(c, mix(mix(vec4(0.3176, 0.3294, 0.3608, 1.0000), vec4(0.3804, 0.3961, 0.4314, 1.0000), Focused), mix(vec4(0.4431, 0.4588, 0.4941, 1.0000), vec4(0.5176, 0.5373, 0.5843, 1.0000), Focused), Hovered), clamp(0.5-d, 0, 1))
+}

@@ -1,0 +1,49 @@
+//kage:unit pixels
+
+// A file tab.
+package main
+
+var Resolution vec2
+var CellSize vec2
+var Focused float
+var Selected float
+var Hovered float
+var Pressed float
+
+const Sides = 2
+const Top = 11
+const Bottom = 6
+const LeftEdge = 27.5
+const RightEdge = 31.5
+const Radius = 0.0
+const LineWidth = 1.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy
+	top, bottom := snap(Top, 0), snap(Bottom, 0)
+	hh := (Resolution.y - top - bottom) / 2
+	r := hh
+	if Radius > 0 {
+		r = min(Radius*pt(), hh)
+	}
+	slice := (Sides + 1) * CellSize.x
+	left := slice - snap(LeftEdge, 0)
+	right := Resolution.x - slice + snap(RightEdge, 0)
+	q := vec2(max(left+r-p.x, p.x-(right-r)), abs(p.y-top-hh)-(hh-r))
+	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
+	shape := clamp(0.5-d, 0, 1)
+	fill := mix(mix(mix(vec4(0.1098, 0.1137, 0.1255, 1.0000), vec4(0.1725, 0.1765, 0.1961, 1.0000), Focused), vec4(0.1373, 0.1412, 0.1569, 1.0000), Hovered), vec4(0.0980, 0.1020, 0.1137, 1.0000), Pressed)
+	outline := mix(mix(mix(vec4(0.1686, 0.1725, 0.1882, 1.0000), vec4(0.2627, 0.2667, 0.2863, 1.0000), Focused), vec4(0.2157, 0.2196, 0.2392, 1.0000), Hovered), vec4(0.2078, 0.2118, 0.2314, 1.0000), Pressed)
+	inner := clamp(0.5-d-snap(LineWidth, 1), 0, 1)
+	return (fill*inner + outline*(shape-inner)) * max(Selected, Hovered)
+}

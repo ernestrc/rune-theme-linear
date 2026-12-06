@@ -5,8 +5,11 @@
 package main
 
 var Resolution vec2
-// Neutral lift at the top and bottom, in the same 8-bit units as the stops.
+// Neutral lift at the top and bottom, in the same 8-bit units as the
+// stops, and the lift of the window in focus.
 var LightLift vec2
+var FocusLightLift vec2
+var Focused float
 
 func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
 	t := clamp((dstPos.y-0.5)/max(Resolution.y-1, 1), 0, 1) * 8
@@ -18,7 +21,8 @@ func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
 	c = mix(c,vec3(11.299,11.515,12.358),clamp(t-5,0,1))
 	c = mix(c,vec3(10.309,10.563,11.407),clamp(t-6,0,1))
 	c = mix(c,vec3(9.356,9.607,10.475),clamp(t-7,0,1))
-	c += vec3(mix(LightLift.x, LightLift.y, t/8))
+	lift := mix(LightLift, FocusLightLift, Focused)
+	c += vec3(mix(lift.x, lift.y, t/8))
 	// Stable stochastic rounding preserves fractional channel levels in the
 	// 8-bit output instead of drawing eight large horizontal bands.
 	p3 := fract(vec3(dstPos.x, dstPos.y, dstPos.x) * 0.1031)

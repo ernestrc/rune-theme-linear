@@ -1,0 +1,89 @@
+//kage:unit pixels
+
+// The frame of a notification.
+package main
+
+var Resolution vec2
+var CellSize vec2
+var OutsideSides int
+var InsideColor vec4
+
+// In points, from the window's edges to the outer edge of the line.
+const InsetX = 0.75
+const InsetY = 1.1
+
+// The outer radii of the corners, in points, and the power of their arcs.
+const RadiusX = 12.83
+const RadiusY = 18.5
+const Power = 1.72
+
+const LineWidth = 1.0
+
+// pt is a point in pixels: a cell is 34 points tall.
+func pt() float {
+	return CellSize.y / 34
+}
+
+// snap returns v points in whole pixels, at least least.
+func snap(v, least float) float {
+	return max(least, floor(v*pt()+0.5))
+}
+
+// arc returns how far a point is inside the outer edge of a corner with
+// radii r, where away is how far it is in from each side the corner
+// joins. The edge is a superellipse of power Power: 2 is an ellipse, and
+// less pulls the middle of the arc in toward the corner's centre.
+func arc(away, r vec2) float {
+	q := max((r-away)/r, vec2(1e-6))
+	k := pow(pow(q.x, Power)+pow(q.y, Power), 1/Power)
+	g := vec2(pow(q.x, Power-1)/r.x, pow(q.y, Power-1)/r.y) * pow(k, 1-Power)
+	return (1 - k) / max(length(g), 1e-9)
+}
+
+// lineColor is the colour of the line where it is pointing dir away from
+// the centre of the corner: (0, 1) on a top or bottom edge, (1, 0) on a
+// side.
+func lineColor(dir vec2, bottom bool) vec4 {
+	side := vec4(0.2549, 0.2588, 0.2784, 1.0000)
+	edge := side
+	if bottom {
+		edge = side
+	}
+	return mix(side, edge, dir.y)
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	if OutsideSides == 0 {
+		return vec4(0)
+	}
+	p := dstPos.xy
+	ix, iy := snap(InsetX, 0), snap(InsetY, 0)
+	// How far p is in from the outline, along each side it faces.
+	away := vec2(1e6)
+	if OutsideSides%2 == 1 {
+		away.y = p.y - iy
+	}
+	if OutsideSides/2%2 == 1 {
+		away.x = Resolution.x - ix - p.x
+	}
+	bottom := OutsideSides/4%2 == 1
+	if bottom {
+		away.y = Resolution.y - iy - p.y
+	}
+	if OutsideSides/8%2 == 1 {
+		away.x = p.x - ix
+	}
+	r := vec2(RadiusX, RadiusY) * pt()
+	d := min(away.x, away.y)
+	dir := vec2(0, 1)
+	if away.x < away.y {
+		dir = vec2(1, 0)
+	}
+	if away.x < r.x && away.y < r.y {
+		d = arc(away, r)
+		dir = normalize(max((r-away)/r, vec2(0)) + 1e-6)
+	}
+	shape := clamp(d+0.5, 0, 1)
+	inside := clamp(d-snap(LineWidth, 1)+0.5, 0, 1)
+	return InsideColor*inside + lineColor(dir, bottom)*(shape-inside)
+}
