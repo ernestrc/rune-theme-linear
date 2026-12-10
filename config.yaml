@@ -74,24 +74,24 @@ gui:
     linear:
       background: '#09090a'
       foreground: '#e5e8ef'
-      cursor: '#929bef'
+      cursor: '#5e6ad2'
       black: '#0f1011'
       # Markdown code uses gray behind text; agent details use it as text.
       gray: '#303136'
       silver: '#a0a4ae'
       white: '#f7f8f8'
-      navy: '#363a60'
+      navy: '#5e6ad2'
       blue: '#929bef'
-      purple: '#655f89'
-      fuchsia: '#eadff8'
-      teal: '#598486'
-      aqua: '#99c1c0'
-      green: '#6c9e82'
-      lime: '#99c7a9'
-      olive: '#a08759'
+      purple: '#bb87fc'
+      fuchsia: '#d6b4fd'
+      teal: '#26b5ce'
+      aqua: '#5ed3e8'
+      green: '#4cb782'
+      lime: '#6fd49d'
+      olive: '#f2994a'
       yellow: '#d7b981'
-      maroon: '#975c63'
-      red: '#dc969d'
+      maroon: '#c13f46'
+      red: '#eb5757'
 
 browser:
   window_manager:
@@ -188,7 +188,7 @@ program_status:
     graphics:
       vertical: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/inbox/divider.kage
   progress_label_attr: {fg: '#abaeba', bg: default}
-  progress_done_attr: {fg: '#929bef'}
+  progress_done_attr: {fg: '#5e6ad2'}
   progress_remaining_attr: {fg: '#41434b'}
   progress_remaining_selected_attr: {fg: '#52545e'}
   progress_bar_graphics:
@@ -211,12 +211,12 @@ command:
   frame_attr: {fg: '#45474e', bg: default}
   element_attr: {fg: '#a0a4ae', bg: '#1c1c1f'}
   focus_element_attr: {fg: '#f7f8f8', bg: '#323443'}
-  matched_text_attr: {fg: '#aab0f5', flags: bold}
+  matched_text_attr: {fg: '#5e6ad2', flags: bold}
 
 editor:
   status_bar:
     background_attr: {fg: '#a0a4ae', bg: '#212226'}
-    foreground_error_attr: {fg: '#dc969d'}
+    foreground_error_attr: {fg: '#eb5757'}
     layout: '{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/lines.kage" | width "100%" | height 1 | reserve 0 | x_offset "50%" | fit "fill" | z_index 0 | alt "" }}{{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/left.kage" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}  {{ .Status | fg "#212226" | bg "#d0d6e0" | reverse | bold }}    {{ .Filepath | fg "#d0d6e0" }}    {{ .GitShortRef | fg "#a0a4ae" }}    +{{ .GitDiffAdd | fg "#99c7a9" }}  −{{ .GitDiffDel | fg "#dc969d" }}{{ .ShiftRight }}{{ .Language | fg "#a0a4ae" }}   {{ .CursorLine }}:{{ .CursorColumn }} / {{ .TotalLines }} {{ .Image | src "file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/status/editor/right.kage" | width 2 | height 1 | reserve 2 | x_offset 1 | fit "fill" | z_index 1 | alt "" }}'
 
 notifications:
@@ -251,7 +251,7 @@ extensions:
           corner_width: 1
           corner_height: 1
           shader: file://$RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/frame/compose-circle.kage
-      completion_matched_text_attr: {fg: '#aab0f5', flags: bold}
+      completion_matched_text_attr: {fg: '#5e6ad2', flags: bold}
       completion_focus_element_attr: {fg: '#f7f8f8', bg: '#323443'}
       completion_element_attr: {fg: '#a0a4ae', bg: '#1c1c1f'}
       status_bar:
@@ -263,7 +263,7 @@ extensions:
             animation: {ch: '○', attr: {fg: '#8a8f98'}}
           SENDING: &working
             attr: {fg: '#dae0ff', bg: '#212226'}
-            animation: {ch: '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏', attr: {fg: '#aab0f5'}}
+            animation: {ch: '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏', attr: {fg: '#5e6ad2'}}
           REASONING: *working
           RECEIVING: *working
           EXECUTING: *working
@@ -272,5 +272,5 @@ extensions:
             attr: {fg: '#f7f8f8', bg: '#212226'}
             animation: {ch: '?', attr: {fg: '#dae0ff'}}
           ERROR:
-            attr: {fg: '#efb7bc', bg: '#212226'}
-            animation: {ch: '!', attr: {fg: '#efb7bc'}}
+            attr: {fg: '#eb5757', bg: '#212226'}
+            animation: {ch: '!', attr: {fg: '#eb5757'}}
