@@ -75,7 +75,9 @@ gui:
       background: '#09090a'
       foreground: '#e5e8ef'
       cursor: '#5e6ad2'
-      black: '#0f1011'
+      # Rune draws Vim modes in black on the mode colour; reversed in the
+      # status bar, black is the bar behind the mode name.
+      black: '#212226'
       # Markdown code uses gray behind text; agent details use it as text.
       gray: '#303136'
       silver: '#a0a4ae'
