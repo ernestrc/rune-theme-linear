@@ -165,6 +165,23 @@ workspace:
     under_frame: true
     uniforms: {LightLift: [-2, -2], FocusLightLift: [0, 0]}
 
+# Working tabs wear the selected tab's capsule, whose outline breathes to
+# silver while a sheen crosses it. The insets match file-tab.kage and
+# tab.kage, and the capsule reaches into the 2 cells of outset either side.
+animations:
+  active_content_tab:
+    shader: $RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/working-tab.kage
+    fps: 30
+    loop: 1800ms
+    outset: 2
+    uniforms: {Color: silver, Top: 11, Bottom: 6, LeftEdge: 27.5, RightEdge: 31.5}
+  active_workspace_tab:
+    shader: $RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/working-tab.kage
+    fps: 30
+    loop: 1800ms
+    outset: 2
+    uniforms: {Color: silver, Top: 4.5, Bottom: 5.5, LeftEdge: 31.5, RightEdge: 31.5}
+
 # One navigation surface; rows stay unboxed until hovered or selected.
 # The live preview keeps the real program's colors and contents.
 program_status:

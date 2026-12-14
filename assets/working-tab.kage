@@ -1,0 +1,99 @@
+//kage:unit pixels
+
+// Working Tab: the tab of a program at work wears the capsule of a selected
+// tab, whether it is selected or not. Its outline breathes toward Color, its
+// face lifts a little toward it, and a faint sheen crosses the face once a
+// loop. The label keeps its own colour.
+//
+// The capsule reaches past the tab's cells as the tab images do, so the
+// animation's outset must be at least 2.
+package main
+
+var Progress float
+var Tab vec4
+var CellSize vec2
+
+// Color is what the outline breathes to. Unset, Linear's silver.
+var Color vec4
+
+// Lift is how far the face moves toward Color at the peak, 0 to 1. Unset,
+// 0.14.
+var Lift float
+
+// The capsule's insets, in points (a cell is 34 points tall), as the tab
+// images draw them: Top and Bottom from the tab's edges, LeftEdge and
+// RightEdge how far it reaches past the cell next to each side.
+var Top float
+var Bottom float
+var LeftEdge float
+var RightEdge float
+
+const pi = 3.14159265
+
+func pt() float {
+	return CellSize.y / 34
+}
+
+func snap(v float) float {
+	return floor(v*pt() + 0.5)
+}
+
+func straight(c vec4) vec3 {
+	if c.a <= 0 {
+		return vec3(0)
+	}
+	return c.rgb / c.a
+}
+
+func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
+	p := dstPos.xy - imageDstOrigin()
+	base := imageSrc0At(srcPos)
+
+	// The capsule, as tab.kage and file-tab.kage place it: Tab spans what
+	// the tab images do, their 2 cells of outset included, and each image's
+	// end slice is 3 cells wide.
+	left := Tab.x + 3*CellSize.x - snap(LeftEdge)
+	right := Tab.z - 3*CellSize.x + snap(RightEdge)
+	top := Tab.y + snap(Top)
+	bottom := Tab.w - snap(Bottom)
+	hh := (bottom - top) / 2
+	if hh <= 0 || right <= left {
+		return base
+	}
+	q := vec2(max(left+hh-p.x, p.x-(right-hh)), abs(p.y-top-hh))
+	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - hh
+	shape := clamp(0.5-d, 0, 1)
+	if shape <= 0 {
+		return base
+	}
+	inner := clamp(0.5-d-max(1, floor(pt()+0.5)), 0, 1)
+
+	c := vec3(0.627, 0.643, 0.682)
+	if Color.a > 0 {
+		c = Color.rgb / Color.a
+	}
+	lift := Lift
+	if lift <= 0 {
+		lift = 0.14
+	}
+	breath := 0.5 - 0.5*cos(2*pi*Progress)
+
+	// The face's own colour, from a pixel by its left end, clear of the
+	// label.
+	fc := straight(imageSrc0At(imageSrc0Origin() + vec2(left+hh*0.6, top+hh)))
+
+	// A pixel of the label keeps its colour; one of the face moves with it.
+	rgb := straight(base)
+	share := 1 - clamp(distance(rgb, fc)*4, 0, 1)
+
+	// The sheen: a soft band that crosses the face once a loop.
+	w := hh * 3
+	x := mix(left-w, right+w, Progress)
+	sheen := exp(-pow((p.x-x)/w, 2)) * 0.10
+
+	face := rgb + (c-fc)*(lift*breath+sheen)*share
+	ring := mix(mix(fc, c, 0.25), c, 0.35+0.45*breath)
+	out := mix(rgb, face, inner) + (ring-rgb)*(shape-inner)
+	a := max(base.a, shape)
+	return vec4(clamp(out, vec3(0), vec3(1))*a, a)
+}
