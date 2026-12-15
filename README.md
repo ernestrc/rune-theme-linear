@@ -1,6 +1,6 @@
-# Linear for Rune
+# Linear-inspired theme for Rune
 
-A Linear-inspired dark palette and HUD for the [Rune IDE](https://rune.build). Rounded pane frames and capsule tabs sit on a near-black canvas. Focus changes the pane fill rather than adding an accent-colored border.
+A Linear-inspired dark palette and HUD for [Rune](https://rune.build). Rounded pane frames and capsule tabs sit on a near-black canvas. Focus changes the pane fill rather than adding an accent-colored border.
 
 The HUD is drawn with Kage shaders rather than PNG sprites. The GPU draws each frame, tab, button and quick menu icon at the size of the cells it covers, so the HUD stays sharp at every font size and on every display.
 
