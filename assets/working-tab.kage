@@ -20,13 +20,13 @@ var Color vec4
 // 0.14.
 var Lift float
 
-// The capsule's insets, in points (a cell is 34 points tall), as the tab
-// images draw them: Top and Bottom from the tab's edges, LeftEdge and
-// RightEdge how far it reaches past the cell next to each side.
+// The capsule's insets, as the tab images draw them: Top and Bottom in
+// points (a cell is 34 points tall) from the tab's edges, LeftReach and
+// RightReach in cells past the label at each side.
 var Top float
 var Bottom float
-var LeftEdge float
-var RightEdge float
+var LeftReach float
+var RightReach float
 
 const pi = 3.14159265
 
@@ -36,6 +36,10 @@ func pt() float {
 
 func snap(v float) float {
 	return floor(v*pt() + 0.5)
+}
+
+func cells(v float) float {
+	return floor(v*CellSize.x + 0.5)
 }
 
 func straight(c vec4) vec3 {
@@ -50,10 +54,9 @@ func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
 	base := imageSrc0At(srcPos)
 
 	// The capsule, as tab.kage and file-tab.kage place it: Tab spans what
-	// the tab images do, their 2 cells of outset included, and each image's
-	// end slice is 3 cells wide.
-	left := Tab.x + 3*CellSize.x - snap(LeftEdge)
-	right := Tab.z - 3*CellSize.x + snap(RightEdge)
+	// the tab images do, their 2 cells of outset included.
+	left := Tab.x + 2*CellSize.x - cells(LeftReach)
+	right := Tab.z - 2*CellSize.x + cells(RightReach)
 	top := Tab.y + snap(Top)
 	bottom := Tab.w - snap(Bottom)
 	hh := (bottom - top) / 2

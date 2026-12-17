@@ -13,8 +13,10 @@ var Pressed float
 const Sides = 2
 const Top = 11
 const Bottom = 6
-const LeftEdge = 27.5
-const RightEdge = 31.5
+// LeftReach and RightReach are how far the plate reaches past its label, in
+// cells.
+const LeftReach = 0.85
+const RightReach = 1.15
 const Radius = 0.0
 const LineWidth = 1.0
 
@@ -36,9 +38,9 @@ func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {
 	if Radius > 0 {
 		r = min(Radius*pt(), hh)
 	}
-	slice := (Sides + 1) * CellSize.x
-	left := slice - snap(LeftEdge, 0)
-	right := Resolution.x - slice + snap(RightEdge, 0)
+	label := Sides * CellSize.x
+	left := label - floor(LeftReach*CellSize.x+0.5)
+	right := Resolution.x - label + floor(RightReach*CellSize.x+0.5)
 	q := vec2(max(left+r-p.x, p.x-(right-r)), abs(p.y-top-hh)-(hh-r))
 	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
 	shape := clamp(0.5-d, 0, 1)

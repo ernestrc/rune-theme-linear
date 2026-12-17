@@ -172,10 +172,9 @@ frame("frame/compose-circle.kage", "The frame of Rune Agent's composer, lit from
 # ---------------------------------------------------------------------------
 # Plates: a button, tab or inbox entry, drawn whole over its label and its
 # outset, Sides cells on either side of the label. A plate runs from Top to
-# Bottom, in points, and ends LeftEdge points left of the right side of
-# the label's first cell and RightEdge points right of the left side of
-# its last. Radius is its corners' radius in points; 0 rounds its ends
-# fully. Where Visible is 0 it draws nothing.
+# Bottom, in points, and ends where points or cells place it. Radius is its
+# corners' radius in points; 0 rounds its ends fully. Where Visible is 0 it
+# draws nothing.
 
 WHOLE = HEADER + """// {doc}
 package main
@@ -186,8 +185,7 @@ var CellSize vec2
 const Sides = {sides}
 const Top = {top}
 const Bottom = {bottom}
-const LeftEdge = {left_edge}
-const RightEdge = {right_edge}
+{edges}
 const Radius = {radius}
 const LineWidth = 1.0
 {units}
@@ -199,9 +197,7 @@ func Fragment(dstPos vec4, srcPos vec2, color vec4) vec4 {{
 	if Radius > 0 {{
 		r = min(Radius*pt(), hh)
 	}}
-	slice := (Sides + 1) * CellSize.x
-	left := slice - snap(LeftEdge, 0)
-	right := Resolution.x - slice + snap(RightEdge, 0)
+	{ends}
 	q := vec2(max(left+r-p.x, p.x-(right-r)), abs(p.y-top-hh)-(hh-r))
 	d := length(max(q, vec2(0))) + min(max(q.x, q.y), 0) - r
 	shape := clamp(0.5-d, 0, 1)
@@ -215,13 +211,37 @@ WHOLE_OUTLINED = """outline := {outline}
 WHOLE_FILLED = "return fill * shape * {visible}"
 
 
-def whole(rel, doc, uniforms, sides, top, bottom, left_edge, right_edge, fill, outline=None,
-          radius=0.0, visible="1"):
+def points(left_edge, right_edge):
+    """Ends a plate LeftEdge points left of the right side of the label's
+    first cell and RightEdge points right of the left side of its last."""
+    return (f"const LeftEdge = {left_edge}\nconst RightEdge = {right_edge}",
+            """slice := (Sides + 1) * CellSize.x
+	left := slice - snap(LeftEdge, 0)
+	right := Resolution.x - slice + snap(RightEdge, 0)""")
+
+
+def cells(left_reach, right_reach):
+    """Ends a plate LeftReach cells before its label and RightReach cells
+    past it. Tabs sit a separator's cells apart, so in cells the gap left
+    between two plates is the same share of a cell whatever the font's
+    width; in points a narrow font closes it."""
+    return (f"""// LeftReach and RightReach are how far the plate reaches past its label, in
+// cells.
+const LeftReach = {left_reach}
+const RightReach = {right_reach}""",
+            """label := Sides * CellSize.x
+	left := label - floor(LeftReach*CellSize.x+0.5)
+	right := Resolution.x - label + floor(RightReach*CellSize.x+0.5)""")
+
+
+def whole(rel, doc, uniforms, sides, top, bottom, ends, fill, outline=None, radius=0.0,
+          visible="1"):
     paint = (WHOLE_OUTLINED if outline else WHOLE_FILLED).format(outline=outline, visible=visible)
     decls = "".join(f"var {u} float\n" for u in uniforms)
+    edges, code = ends
     write(rel, WHOLE.format(doc=doc, uniforms=decls, sides=sides, top=top, bottom=bottom,
-                            left_edge=left_edge, right_edge=right_edge, radius=radius,
-                            units=UNITS, fill=fill, paint=paint))
+                            edges=edges, ends=code, radius=radius, units=UNITS, fill=fill,
+                            paint=paint))
 
 
 PLATE = HEADER + """// {doc}
@@ -285,8 +305,8 @@ def button_color(i):
               c["pressed"])
 
 
-whole("button.kage", "A dialog button.", ["Selected", "Hovered", "Pressed"], 1, 28, 28, 23.5, 23.5,
-      button_color(0), button_color(1))
+whole("button.kage", "A dialog button.", ["Selected", "Hovered", "Pressed"], 1, 28, 28,
+      points(23.5, 23.5), button_color(0), button_color(1))
 
 # A tab: no plate unless it is the focused tab, Selected, or under the
 # pointer. The focused tab of the window in focus is also Focused.
@@ -305,9 +325,11 @@ def tab_color(i):
 
 
 TAB_UNIFORMS = ["Focused", "Selected", "Hovered", "Pressed"]
-whole("tab.kage", "A workspace tab.", TAB_UNIFORMS, 2, 4.5, 5.5, 31.5, 31.5,
+# A cell of the three-cell separator stays clear between two plates; the
+# animations in config.yaml repeat these reaches.
+whole("tab.kage", "A workspace tab.", TAB_UNIFORMS, 2, 4.5, 5.5, cells(1, 1),
       tab_color(0), tab_color(1), visible="max(Selected, Hovered)")
-whole("file-tab.kage", "A file tab.", TAB_UNIFORMS, 2, 11, 6, 27.5, 31.5,
+whole("file-tab.kage", "A file tab.", TAB_UNIFORMS, 2, 11, 6, cells(0.85, 1.15),
       tab_color(0), tab_color(1), visible="max(Selected, Hovered)")
 
 # An entry of the program status inbox: no plate unless it is selected or
@@ -322,7 +344,7 @@ inbox_fill = by("Selected",
                 by("Focused", vec4(INBOX["normal/hover"]), vec4(INBOX["focused/hover"])),
                 by("Focused", vec4(INBOX["normal/selected"]), vec4(INBOX["focused/selected"])))
 whole("inbox/entry.kage", "An entry of the program status inbox.", ["Focused", "Selected", "Hovered"],
-      2, 25.5, 25.5, 13, 27, inbox_fill, radius=11, visible="max(Selected, Hovered)")
+      2, 25.5, 25.5, points(13, 27), inbox_fill, radius=11, visible="max(Selected, Hovered)")
 
 # ---------------------------------------------------------------------------
 # Panels: a slice of a surface that draws the frame's line along the sides

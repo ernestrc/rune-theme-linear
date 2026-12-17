@@ -176,13 +176,13 @@ animations:
     fps: 30
     loop: 1800ms
     outset: 2
-    uniforms: {Color: silver, Top: 11, Bottom: 6, LeftEdge: 27.5, RightEdge: 31.5}
+    uniforms: {Color: silver, Top: 11, Bottom: 6, LeftReach: 0.85, RightReach: 1.15}
   active_workspace_tab:
     shader: $RUNE_DATADIR/lib/$RUNE_PKG_ID/assets/working-tab.kage
     fps: 30
     loop: 1800ms
     outset: 2
-    uniforms: {Color: silver, Top: 4.5, Bottom: 5.5, LeftEdge: 31.5, RightEdge: 31.5}
+    uniforms: {Color: silver, Top: 4.5, Bottom: 5.5, LeftReach: 1, RightReach: 1}
 
 # One navigation surface; rows stay unboxed until hovered or selected.
 # The live preview keeps the real program's colors and contents.
